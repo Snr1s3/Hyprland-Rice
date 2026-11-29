@@ -16,13 +16,14 @@
     wget
 
     # Hyprland / Wayland / desktop
-    elephant
+    
     grim
     hyprcursor
     brightnessctl
     hyprland
     hyprlock
     hyprpaper
+    wofi
     jq
     ffmpeg
     amberol
@@ -31,7 +32,7 @@
     showtime
     slurp
     swappy
-    walker
+    rofi
     wl-clipboard
     btop
 

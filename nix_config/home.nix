@@ -16,10 +16,9 @@
   xdg.configFile = {
     "fastfetch".source = ./app-configs/fastfetch;
     "hypr".source = ./app-configs/hypr;
-    "hyprlauncher".source = ./app-configs/hyprlauncher;
+    "wofi".source = ./app-configs/wofi;
     "kitty".source = ./app-configs/kitty;
     "quickshell".source = ./app-configs/quickshell;
-    "rofi".source = ./app-configs/rofi;
   };
 
   # ============================================================================

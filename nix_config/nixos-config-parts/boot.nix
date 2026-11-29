@@ -4,15 +4,13 @@
   boot.loader.limine = {
     enable = true;
     efiSupport = true;
-    resolution = "1920x1080";
     maxGenerations = 5;
 
     style = {
       wallpapers = [
         ../app-configs/hypr/wallpapers/w3.jpg
       ];
-      wallpaperStyle = "centered";
-      backdrop = "000000";
+      wallpaperStyle = "stretched";
 
       interface = {
         branding = "NixOS";
@@ -20,7 +18,11 @@
 
       graphicalTerminal = {
         font.scale = "1x1";
-      };
+        background = "00000000";
+
+        # remove the soft gradient edge around the terminal
+        marginGradient = 0;
+            };
     };
   };
 

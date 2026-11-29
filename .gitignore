@@ -9,4 +9,4 @@
 **/*.key
 **/*.backup
 */data
-mc-server/*
+*mc-server/*

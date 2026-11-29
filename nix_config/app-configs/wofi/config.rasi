@@ -9,9 +9,9 @@ configuration {
 }
 
 * {
-    font: "JetBrains Mono 11";
+    font: "CaskaydiaMono Nerd Font 10";
     background-color: transparent;
-    text-color: #a6adc8;
+    text-color: #6C6C6D;
 
     margin: 0px;
     padding: 0px;
@@ -26,16 +26,16 @@ window {
     border-radius: 12px;
     border: 0px;
 
-    background-color: #1e1e2e;
+    background-color: #0D0B0A;
 }
 
 mainbox {
     padding: 8px;
-    background-color: #1e1e2e;
+    background-color: #0D0B0A;
 }
 
 inputbar {
-    background-color: #313244;
+    background-color: #14110E;
     border-radius: 6px;
     border: 0px;
 
@@ -44,19 +44,19 @@ inputbar {
 }
 
 prompt {
-    text-color: #cdd6f4;
+    text-color: #B0B0B2;
     background-color: transparent;
 }
 
 entry {
-    text-color: #cdd6f4;
+    text-color: #6C6C6D;
     placeholder: "search";
-    placeholder-color: #7f849c;
+    placeholder-color: #6C6C6D;
     background-color: transparent;
 }
 
 listview {
-    background-color: #1e1e2e;
+    background-color: #0D0B0A;
     margin: 8px 0 0;
 
     columns: 1;
@@ -72,34 +72,34 @@ element {
 }
 
 element normal.normal {
-    background-color: #1e1e2e;
-    text-color: #a6adc8;
+    background-color: #0D0B0A;
+    text-color: #6C6C6D;
 }
 
 element alternate.normal {
-    background-color: #1e1e2e;
-    text-color: #a6adc8;
+    background-color: #0D0B0A;
+    text-color: #6C6C6D;
 }
 
 element normal.urgent {
-    background-color: #45475a;
-    text-color: #f38ba8;
+    background-color: #2E2A27;
+    text-color: #B0B0B2;
 }
 
 element normal.active {
-    background-color: #1e1e2e;
-    text-color: #89b4fa;
+    background-color: #0D0B0A;
+    text-color: #6C6C6D;
 }
 
 element selected.normal,
 element selected.active {
-    background-color: #313244;
-    text-color: #cdd6f4;
+    background-color: #14110E;
+    text-color: #B0B0B2;
 }
 
 element selected.urgent {
-    background-color: #45475a;
-    text-color: #f38ba8;
+    background-color: #2E2A27;
+    text-color: #B0B0B2;
 }
 
 element-icon {
@@ -118,10 +118,10 @@ message {
     border-radius: 8px;
     border: 0px;
 
-    background-color: #1e1e2e;
+    background-color: #0D0B0A;
 }
 
 textbox {
     padding: 8px 16px;
-    background-color: #1e1e2e;
+    background-color: #0D0B0A;
 }
