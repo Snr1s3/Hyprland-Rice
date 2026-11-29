@@ -6,8 +6,9 @@ choice=$(printf '%s\n' "Lock" "Logout" "Reboot" "Power Off" | walker \
     --dmenu \
     --theme nord \
     --placeholder "System" \
-    --width 180 \
-    --maxheight 180 \
+    --width 90 \
+    --height 40 \
+    --maxheight 70 \
     --nosearch \
     --hideqa)
 

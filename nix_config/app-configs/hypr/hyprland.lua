@@ -31,7 +31,7 @@ hl.monitor({
 
 local terminal    = "kitty"
 local fileManager = "dolphin"
-local menu        = "walker"
+local menu        = "hyprlauncher"
 local lock        = "hyprlock"
 
 -------------------
@@ -42,8 +42,6 @@ hl.on("hyprland.start", function ()
     hl.exec_cmd("quickshell -p ~/.config/quickshell/bar")
     hl.exec_cmd("hyprpaper")
     hl.exec_cmd("firefox")
-    hl.exec_cmd("elephant")
-    hl.exec_cmd("walker --gapplication-service")
 end)
 
 -------------------------------
@@ -62,18 +60,18 @@ hl.config({
         gaps_in  = 5,
         gaps_out = 5,
 
-        border_size = 1,
+        border_size = 3,
 
         col = {
             active_border = {
                 colors = {
-                    "rgba(5E81ACee)",
-                    "rgba(88C0D0ee)"  
+                    "rgba(CBA6F7ee)",
+                    "rgba(89B4FAee)"  
                 },
                 angle = 45,
             },
 
-            inactive_border = "rgba(4C566Acc)", 
+            inactive_border = "rgba(45475Acc)", 
         },
 
         resize_on_border = false,
@@ -92,14 +90,14 @@ hl.config({
             enabled      = true,
             range        = 4,
             render_power = 3,
-            color        = 0xee1a1a1a,
+            color        = 0xee11111b,
         },
 
         blur = {
             enabled   = true,
-            size      = 3,
-            passes    = 1,
-            vibrancy  = 0.1696,
+            size      = 8,
+            passes    = 2,
+            vibrancy  = 0.25,
         },
     },
     animations = {
