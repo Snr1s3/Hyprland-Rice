@@ -10,3 +10,4 @@
 **/*.backup
 */data
 *mc-server/*
+*zei/*

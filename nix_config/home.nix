@@ -19,6 +19,7 @@
     "wofi".source = ./app-configs/wofi;
     "kitty".source = ./app-configs/kitty;
     "quickshell".source = ./app-configs/quickshell;
+    "waybar".source = ./app-configs/waybar;
     "mango".source = ./app-configs/mango;
   };
 

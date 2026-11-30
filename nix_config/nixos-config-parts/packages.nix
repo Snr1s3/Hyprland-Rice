@@ -35,6 +35,8 @@
     rofi
     wl-clipboard
     btop
+    waybar
+    swaybg
 
     # Desktop / files / storage
     desktop-file-utils
