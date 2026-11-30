@@ -1,6 +1,10 @@
 # Sway configuration based on the Mango and Hyprland setups in this repo.
 # Sway uses split layouts rather than Mango/Hyprland's dwindle layout.
 
+output DP-1     resolution 2560x1440 position 0 0
+output HDMI-A-1 resolution 1920x1080 position 2560 0
+
+
 set $mod Mod4
 set $terminal kitty
 set $menu wofi --show drun
@@ -18,10 +22,10 @@ set $green #a6e3a1
 font pango:CaskaydiaCove Nerd Font Mono 10
 
 # Layout and appearance (matching the 6px Mango gaps and 3px Hyprland border)
-gaps inner 6
-gaps outer 6
-default_border pixel 3
-default_floating_border pixel 3
+gaps inner 3
+gaps outer 3
+default_border pixel 1
+default_floating_border pixel 1
 workspace_layout default
 focus_follows_mouse yes
 mouse_warping container
@@ -100,7 +104,7 @@ bindsym --whole-window $mod+button4 workspace prev
 bindsym --whole-window $mod+button5 workspace next
 
 # Screenshot selection, saved and copied to the clipboard
-bindsym $mod+Shift+s exec bash ~/.config/mango/screenshot.sh
+bindsym $mod+Shift+s exec bash ~/.config/sway/screenshot.sh
 
 # Volume, microphone, brightness, and media keys
 bindsym --locked XF86AudioRaiseVolume exec wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+
@@ -114,22 +118,7 @@ bindsym --locked XF86AudioPause exec playerctl play-pause
 bindsym --locked XF86AudioPlay exec playerctl play-pause
 bindsym --locked XF86AudioPrev exec playerctl previous
 
-# Startup: Mango's wallpaper and OpenRGB, plus Firefox from Hyprland.
-# Quickshell's current bar uses the Hyprland integration and is not started here.
-exec swaybg -i ~/.config/mango/wallpapers/w3.jpg -m fill
-exec openrgb
+# Startup: wallpaper, QuickShell panel, OpenRGB, and Firefox.
+exec swaybg -i ~/.config/sway/wallpapers/w3.jpg -m fill
+exec quickshell -p ~/.config/quickshell/bar
 exec firefox
-
-# Minimal workspace bar, styled to match the Catppuccin palette.
-bar {
-    position top
-    colors {
-        background $base
-        statusline $text
-        separator  $overlay
-        focused_workspace $base $mauve $base
-        active_workspace  $surface $overlay $text
-        inactive_workspace $base $base $text
-        urgent_workspace $base $red $base
-    }
-}

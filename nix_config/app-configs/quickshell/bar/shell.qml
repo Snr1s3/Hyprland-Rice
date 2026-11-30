@@ -1,7 +1,6 @@
 import Quickshell
 import QtQuick
 import QtQuick.Layouts
-import Quickshell.Hyprland
 import Quickshell.Widgets
 import Quickshell.Services.SystemTray
 import Quickshell.Io
@@ -12,6 +11,46 @@ Scope {
   property var theme: DefaultTheme {}
   property string font: "Hack Nerd Font"
   property bool barVisible: true
+  property var swayWorkspaces: []
+  property string activeWindowTitle: ""
+
+  function focusedTitle(node): string {
+    for (const child of node.nodes || []) {
+      const title = focusedTitle(child);
+      if (title) return title;
+    }
+    for (const child of node.floating_nodes || []) {
+      const title = focusedTitle(child);
+      if (title) return title;
+    }
+    if (node.focused && node.type === "con")
+      return node.name || node.app_id || "";
+    return "";
+  }
+
+  Process {
+    id: swayWorkspacesProc
+    command: ["swaymsg", "-t", "get_workspaces", "-r"]
+    running: false
+    stdout: StdioCollector {
+      onStreamFinished: {
+        try { root.swayWorkspaces = JSON.parse(text); }
+        catch (error) { root.swayWorkspaces = []; }
+      }
+    }
+  }
+
+  Process {
+    id: swayTreeProc
+    command: ["swaymsg", "-t", "get_tree", "-r"]
+    running: false
+    stdout: StdioCollector {
+      onStreamFinished: {
+        try { root.activeWindowTitle = root.focusedTitle(JSON.parse(text)); }
+        catch (error) { root.activeWindowTitle = ""; }
+      }
+    }
+  }
 
   // MPRIS active player
   property var activePlayer: {
@@ -77,17 +116,19 @@ Scope {
 
   Process {
     id: keyboardLayoutProc
-    command: ["hyprctl", "devices", "-j"]
-    running: true
+    command: ["swaymsg", "-t", "get_inputs", "-r"]
+    running: false
     stdout: StdioCollector {
       onStreamFinished: {
         try {
           const devices = JSON.parse(text);
-          if (!devices.keyboards || devices.keyboards.length === 0) return;
-          const keyboard = devices.keyboards.find(device => device.main) || devices.keyboards[0];
-          const keymap = keyboard.active_keymap || "US";
-          root.keyboardLayout = keymap.includes("Catalan") ? "CAT" :
-            keymap.includes("English") ? "US" : keymap;
+          const keyboard = devices.find(device => device.type === "keyboard");
+          if (!keyboard) return;
+          const keymap = keyboard.xkb_active_layout_name ||
+            keyboard.xkb_layout_names?.[keyboard.xkb_active_layout_index] || "US";
+          const normalizedKeymap = keymap.toLowerCase();
+          root.keyboardLayout = normalizedKeymap.includes("catalan") ? "CAT" :
+            normalizedKeymap.includes("english") || normalizedKeymap === "us" ? "US" : keymap;
         } catch (error) {
           root.keyboardLayout = "US";
         }
@@ -96,10 +137,12 @@ Scope {
   }
 
   Timer {
-    interval: 500
+    interval: 1000
     running: true
     repeat: true
     onTriggered: {
+      if (!swayWorkspacesProc.running) swayWorkspacesProc.running = true;
+      if (!swayTreeProc.running) swayTreeProc.running = true;
       if (!keyboardLayoutProc.running) keyboardLayoutProc.running = true;
     }
   }
@@ -193,7 +236,7 @@ Scope {
             spacing: 4
 
             Repeater {
-              model: Hyprland.workspaces
+              model: root.swayWorkspaces
 
               Rectangle {
                 id: wsPill
@@ -201,7 +244,7 @@ Scope {
                 property bool urgentBlink: false
 
                 Accessible.role: Accessible.Button
-                Accessible.name: "Workspace " + modelData.id + (modelData.focused ? ", active" : "") + (modelData.urgent ? ", urgent" : "")
+                Accessible.name: "Workspace " + modelData.num + (modelData.focused ? ", active" : "") + (modelData.urgent ? ", urgent" : "")
 
                 width: modelData.focused ? 32 : 24
                 height: 24
@@ -227,7 +270,7 @@ Scope {
 
                 Text {
                   anchors.centerIn: parent
-                  text: wsPill.modelData.id
+                  text: wsPill.modelData.num
                   color: wsPill.modelData.focused ? root.theme.bgBase : root.theme.textPrimary
                   font.pixelSize: 11
                   font.family: root.font
@@ -236,7 +279,7 @@ Scope {
 
                 MouseArea {
                   anchors.fill: parent
-                  onClicked: wsPill.modelData.activate()
+                  onClicked: Quickshell.execDetached(["swaymsg", "workspace", "number", String(wsPill.modelData.num)])
                 }
 
                 Behavior on width {
@@ -313,7 +356,7 @@ Scope {
           Text {
             Accessible.role: Accessible.StaticText
             Accessible.name: "Active window: " + text
-            text: Hyprland.activeToplevel?.title || "\\('-')/"
+            text: root.activeWindowTitle || "\\('-')/"
             color: root.theme.textPrimary
             font.pixelSize: 13
             font.family: root.font
