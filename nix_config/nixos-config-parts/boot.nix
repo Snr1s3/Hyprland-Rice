@@ -8,7 +8,7 @@
 
     style = {
       wallpapers = [
-        ../app-configs/hypr/wallpapers/w3.jpg
+        ../app-configs/mango/wallpapers/w3.jpg
       ];
       wallpaperStyle = "stretched";
 
