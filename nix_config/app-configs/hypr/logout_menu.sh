@@ -2,15 +2,13 @@
 
 set -euo pipefail
 
-choice=$(printf '%s\n' "Lock" "Logout" "Reboot" "Power Off" | walker \
+choice=$(printf '%s\n' "Lock" "Logout" "Reboot" "Power Off" | wofi \
     --dmenu \
-    --theme nord \
-    --placeholder "System" \
-    --width 90 \
-    --height 40 \
-    --maxheight 70 \
-    --nosearch \
-    --hideqa)
+    --prompt "System" \
+    --width 360 \
+    --height 220 \
+    --hide-search \
+    --cache-file /dev/null)
 
 case "${choice}" in
     Lock)

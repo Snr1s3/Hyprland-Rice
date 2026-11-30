@@ -1,4 +1,4 @@
-style = ~/.config/wofi/menu.css
+style = /home/alba/github/Hyprland-Rice/nix_config/app-configs/wofi/menu.css
 
 width=600
 height=500

@@ -19,36 +19,37 @@
     "wofi".source = ./app-configs/wofi;
     "kitty".source = ./app-configs/kitty;
     "quickshell".source = ./app-configs/quickshell;
+    "mango".source = ./app-configs/mango;
   };
 
   # ============================================================================
   # GTK / Appearance
   # ============================================================================
-gtk = {
-  enable = true;
+  gtk = {
+    enable = true;
 
-  theme = {
-    name = "Adwaita-dark";
-    package = pkgs.gnome-themes-extra;
-  };
+    theme = {
+      name = "Adwaita-dark";
+      package = pkgs.gnome-themes-extra;
+    };
 
-  iconTheme = {
-    name = "Papirus";
-    package = pkgs.papirus-icon-theme;
-  };
+    iconTheme = {
+      name = "Papirus";
+      package = pkgs.papirus-icon-theme;
+    };
 
-  cursorTheme = {
-    name = "Bibata-Modern-Ice";
-    package = pkgs.bibata-cursors;
-    size = 24;
+    cursorTheme = {
+      name = "Bibata-Modern-Ice";
+      package = pkgs.bibata-cursors;
+      size = 24;
+    };
   };
-};
-dconf.settings = {
-  "org/gnome/desktop/interface" = {
-    color-scheme = "prefer-dark";
-  };
+  dconf.settings = {
+    "org/gnome/desktop/interface" = {
+      color-scheme = "prefer-dark";
+    };
 
-};
+  };
 
   xdg.configFile."gtk-3.0/settings.ini".force = true;
   xdg.configFile."gtk-4.0/settings.ini".force = true;

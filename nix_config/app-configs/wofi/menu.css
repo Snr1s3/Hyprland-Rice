@@ -1,82 +1,82 @@
 window {
     margin: 0px;
-    border: 10px solid #1e1e2e;
-    background-color: #cdd6f4;
-    border-radius: 20px;
+    border: 10px solid #11111b;
+    background-color: #1e1e2e;
+    border-radius: 0px;
 }
 
 #input {
     padding: 4px;
-    margin: 4px;
+    margin: 10px 13px 2px;
     padding-left: 20px;
     border: none;
     color: #cdd6f4;
     font-weight: bold;
-    background-color: #1e1e2e;
-    /* background: ; */
-   	outline: none;
-    border-radius: 20px;
-    margin: 10px 13px;
-    margin-bottom: 2px;
+    background-color: #313244;
+    outline: none;
+    border-radius: 0px;
 }
+
 #input:focus {
-    border: 0px solid #1e1e2e;
+    border: 0px solid #89b4fa;
     margin-bottom: 0px;
 }
 
 #inner-box {
     margin: 4px;
-    border: 20px solid #1e1e2e;
+    border: 20px solid #181825;
     color: #cdd6f4;
     font-weight: bold;
-    background-color: #242446;
-    /* background-color: red; */
-    border-radius: 20px;
+    background-color: #1e1e2e;
+    border-radius: 0px;
 }
 
 #outer-box {
     margin: 0px;
-    border: 3px solid #6cbdff;
-    border-radius: 20px;
-    background-color: #1e1e2e;
+    border: 3px solid #89b4fa;
+    border-radius: 0px;
+    background-color: #11111b;
 }
 
 #scroll {
     margin-top: 5px;
     border: none;
-    border-radius: 15px;
+    border-radius: 0px;
     margin-bottom: 5px;
 }
 
-#img{
+#img {
     margin-right: 10px;
 }
 
 #img:selected {
     background-color: #89b4fa;
     margin-right: 10px;
-    border-radius: 10px;
+    border-radius: 0px;
+}
+
+#text {
+    color: #cdd6f4;
 }
 
 #text:selected {
-    color: #cdd6f4;
-    color: black;
+    color: #11111b;
     margin: 0px 0px;
     border: none;
-    border-radius: 10px;
+    border-radius: 0px;
     background-color: #89b4fa;
 }
 
 #entry {
     margin: 0px 0px;
     border: none;
-    border-radius: 15px;
+    border-radius: 0px;
     background-color: transparent;
 }
 
 #entry:selected {
     margin: 0px 0px;
     border: none;
-    border-radius: 5px;
+    border-radius: 0px;
     background-color: #89b4fa;
 }

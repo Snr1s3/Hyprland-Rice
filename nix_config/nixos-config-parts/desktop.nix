@@ -7,6 +7,8 @@
     withUWSM = true;
   };
 
+  programs.mango.enable = true;
+  
   services.xserver = {
     enable = true;
     videoDrivers = pkgs.lib.optional (videoDriver != null) videoDriver;
