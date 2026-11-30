@@ -5,9 +5,10 @@ set -euo pipefail
 choice=$(printf '%s\n' "Lock" "Logout" "Reboot" "Power Off" | wofi \
     --dmenu \
     --prompt "System" \
-    --width 360 \
-    --height 220 \
+    --width 300 \
+    --height 150 \
     --hide-search \
+    --define line_wrap=word \
     --cache-file /dev/null)
 
 case "${choice}" in

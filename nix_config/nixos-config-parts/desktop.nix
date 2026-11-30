@@ -6,7 +6,7 @@
     xwayland.enable = true;
     withUWSM = true;
   };
-
+  programs.sway.enable = true;
   programs.mango.enable = true;
   
   services.xserver = {

@@ -20,6 +20,7 @@
     "kitty".source = ./app-configs/kitty;
     "quickshell".source = ./app-configs/quickshell;
     "mango".source = ./app-configs/mango;
+    "sway".source = ./app-configs/sway;
     "swaylock/config".source = ./app-configs/swaylock/config;
   };
 

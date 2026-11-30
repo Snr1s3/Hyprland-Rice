@@ -1,0 +1,135 @@
+# Sway configuration based on the Mango and Hyprland setups in this repo.
+# Sway uses split layouts rather than Mango/Hyprland's dwindle layout.
+
+set $mod Mod4
+set $terminal kitty
+set $menu wofi --show drun
+
+# Catppuccin Mocha styling
+set $base  #1e1e2e
+set $surface #313244
+set $overlay #45475a
+set $text #cdd6f4
+set $blue #89b4fa
+set $mauve #cba6f7
+set $red #f38ba8
+set $green #a6e3a1
+
+font pango:CaskaydiaCove Nerd Font Mono 10
+
+# Layout and appearance (matching the 6px Mango gaps and 3px Hyprland border)
+gaps inner 6
+gaps outer 6
+default_border pixel 3
+default_floating_border pixel 3
+workspace_layout default
+focus_follows_mouse yes
+mouse_warping container
+
+client.focused          $mauve $base $text $blue $mauve
+client.focused_inactive $overlay $base $text $overlay $overlay
+client.unfocused        $overlay $base $text $overlay $overlay
+client.urgent           $red $base $text $red $red
+client.placeholder      $surface $base $text $surface $surface
+client.background       $base
+
+# Keyboard layouts copied from Hyprland: US / Catalan Spanish, Win+Space toggles.
+input type:keyboard {
+    xkb_layout us,es
+    xkb_variant ,cat
+    xkb_options grp:win_space_toggle
+    repeat_rate 25
+    repeat_delay 600
+}
+
+input type:touchpad {
+    tap enabled
+    drag enabled
+    natural_scroll disabled
+    dwt enabled
+}
+
+input type:pointer {
+    accel_profile adaptive
+}
+
+# Programs and session controls
+bindsym $mod+Return exec $terminal
+bindsym $mod+e exec dolphin
+bindsym $mod+r exec $menu
+bindsym $mod+l exec swaylock
+bindsym $mod+m exec bash ~/.config/sway/logout_menu.sh
+bindsym $mod+c kill
+bindsym $mod+f fullscreen toggle
+bindsym $mod+j layout toggle split
+
+# Focus with Super + arrow keys
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+# Switch workspaces (0 is workspace 10)
+bindsym $mod+1 workspace number 1
+bindsym $mod+2 workspace number 2
+bindsym $mod+3 workspace number 3
+bindsym $mod+4 workspace number 4
+bindsym $mod+5 workspace number 5
+bindsym $mod+6 workspace number 6
+bindsym $mod+7 workspace number 7
+bindsym $mod+8 workspace number 8
+bindsym $mod+9 workspace number 9
+bindsym $mod+0 workspace number 10
+
+# Move the focused container to a workspace
+bindsym $mod+Shift+1 move container to workspace number 1
+bindsym $mod+Shift+2 move container to workspace number 2
+bindsym $mod+Shift+3 move container to workspace number 3
+bindsym $mod+Shift+4 move container to workspace number 4
+bindsym $mod+Shift+5 move container to workspace number 5
+bindsym $mod+Shift+6 move container to workspace number 6
+bindsym $mod+Shift+7 move container to workspace number 7
+bindsym $mod+Shift+8 move container to workspace number 8
+bindsym $mod+Shift+9 move container to workspace number 9
+bindsym $mod+Shift+0 move container to workspace number 10
+
+# Mouse and workspace navigation
+bindsym --whole-window $mod+button1 move
+bindsym --whole-window $mod+button3 resize
+bindsym --whole-window $mod+button4 workspace prev
+bindsym --whole-window $mod+button5 workspace next
+
+# Screenshot selection, saved and copied to the clipboard
+bindsym $mod+Shift+s exec bash ~/.config/mango/screenshot.sh
+
+# Volume, microphone, brightness, and media keys
+bindsym --locked XF86AudioRaiseVolume exec wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+
+bindsym --locked XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+bindsym --locked XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+bindsym --locked XF86AudioMicMute exec wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
+bindsym --locked XF86MonBrightnessUp exec brightnessctl -e4 -n2 set 5%+
+bindsym --locked XF86MonBrightnessDown exec brightnessctl -e4 -n2 set 5%-
+bindsym --locked XF86AudioNext exec playerctl next
+bindsym --locked XF86AudioPause exec playerctl play-pause
+bindsym --locked XF86AudioPlay exec playerctl play-pause
+bindsym --locked XF86AudioPrev exec playerctl previous
+
+# Startup: Mango's wallpaper and OpenRGB, plus Firefox from Hyprland.
+# Quickshell's current bar uses the Hyprland integration and is not started here.
+exec swaybg -i ~/.config/mango/wallpapers/w3.jpg -m fill
+exec openrgb
+exec firefox
+
+# Minimal workspace bar, styled to match the Catppuccin palette.
+bar {
+    position top
+    colors {
+        background $base
+        statusline $text
+        separator  $overlay
+        focused_workspace $base $mauve $base
+        active_workspace  $surface $overlay $text
+        inactive_workspace $base $base $text
+        urgent_workspace $base $red $base
+    }
+}
