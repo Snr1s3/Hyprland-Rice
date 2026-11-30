@@ -19,7 +19,6 @@
     "wofi".source = ./app-configs/wofi;
     "kitty".source = ./app-configs/kitty;
     "quickshell".source = ./app-configs/quickshell;
-    "waybar".source = ./app-configs/waybar;
     "mango".source = ./app-configs/mango;
   };
 
@@ -64,6 +63,7 @@
     shellAliases = {
       bondia = "echo Bon Dia Alba";
       scan_apps = "update-desktop-database ~/.local/share/applications";
+      reload_manfo = "mmsg dispatch reload_config"
       rice-rebuild = "sudo nixos-rebuild switch --flake /home/alba/github/Hyprland-Rice/nix_config#BonDia --upgrade";
     };
 
