@@ -44,14 +44,12 @@ while true; do
   CPU_USAGE=$utilization
 
   SPEED=$(awk -v u="$CPU_USAGE" 'BEGIN {
-    printf "%.2f", 0.22 - (u * 0.10)
+    speed = 0.22 - (u * 0.10)
+    if (speed < 0.05) speed = 0.05
+    printf "%.2f", speed
   }')
 
-  if (($(echo "$SPEED < 0.05" | bc -l))); then
-    SPEED=0.05
-  fi
-
-  if (($(echo "$CPU_USAGE < 0.02" | bc -l))); then
+  if awk -v u="$CPU_USAGE" 'BEGIN { exit !(u < 0.02) }'; then
     COUNT=$((COUNT + 1))
   else
     COUNT=0

@@ -1,3 +1,4 @@
+{
     "spacing": 4,
 
     "modules-left": [
@@ -40,7 +41,7 @@
     },
 
     "custom/cpucat": {
-        "exec": "~/.config/waybar/scripts/catloop.sh"
+        "exec": "bash ~/.config/waybar/scripts/catloop.sh"
     },
 
     "ext/window": {
@@ -108,4 +109,3 @@
         "interval": "once"
     }
 }
-```
