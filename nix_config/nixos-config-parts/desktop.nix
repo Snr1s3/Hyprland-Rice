@@ -1,12 +1,6 @@
 { pkgs, videoDriver, ... }:
 
 {
-  programs.hyprland = {
-    enable = true;
-    xwayland.enable = true;
-    withUWSM = true;
-  };
-  programs.mango.enable = true;
   programs.sway.enable = true;
   environment.sessionVariables.SWAY_UNSUPPORTED_GPU = "true";
   

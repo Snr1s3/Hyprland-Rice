@@ -15,11 +15,9 @@
 
   xdg.configFile = {
     "fastfetch".source = ./app-configs/fastfetch;
-    "hypr".source = ./app-configs/hypr;
     "wofi".source = ./app-configs/wofi;
     "kitty".source = ./app-configs/kitty;
     "quickshell".source = ./app-configs/quickshell;
-    "mango".source = ./app-configs/mango;
     "sway".source = ./app-configs/sway;
     "swaylock/config".source = ./app-configs/swaylock/config;
   };
@@ -40,11 +38,6 @@
       package = pkgs.papirus-icon-theme;
     };
 
-    cursorTheme = {
-      name = "Bibata-Modern-Ice";
-      package = pkgs.bibata-cursors;
-      size = 24;
-    };
   };
   dconf.settings = {
     "org/gnome/desktop/interface" = {

@@ -1,27 +1,26 @@
 # Sway configuration based on the Mango and Hyprland setups in this repo.
 # Sway uses split layouts rather than Mango/Hyprland's dwindle layout.
 
-output DP-1     resolution 2560x1440 position 0 0
-output HDMI-A-1 resolution 1920x1080 position 2560 0
-
+include ~/.config/sway/modules/bar.conf
+include ~/.config/sway/modules/monitors.conf
 
 set $mod Mod4
 set $terminal kitty
 set $menu wofi --show drun
 
 # Catppuccin Mocha styling
-set $base  #1e1e2e
+set $base    #1e1e2e
 set $surface #313244
 set $overlay #45475a
-set $text #cdd6f4
-set $blue #89b4fa
-set $mauve #cba6f7
-set $red #f38ba8
-set $green #a6e3a1
+set $text    #cdd6f4
+set $blue    #89b4fa
+set $mauve   #cba6f7
+set $red     #f38ba8
+set $green   #a6e3a1
 
 font pango:CaskaydiaCove Nerd Font Mono 10
 
-# Layout and appearance (matching the 6px Mango gaps and 3px Hyprland border)
+# Layout and appearance
 gaps inner 3
 gaps outer 3
 default_border pixel 1
@@ -30,14 +29,16 @@ workspace_layout default
 focus_follows_mouse yes
 mouse_warping container
 
-client.focused          $mauve $base $text $blue $mauve
+client.focused          $mauve   $base $text $blue    $mauve
 client.focused_inactive $overlay $base $text $overlay $overlay
 client.unfocused        $overlay $base $text $overlay $overlay
-client.urgent           $red $base $text $red $red
+client.urgent           $red     $base $text $red     $red
 client.placeholder      $surface $base $text $surface $surface
 client.background       $base
 
-# Keyboard layouts copied from Hyprland: US / Catalan Spanish, Win+Space toggles.
+
+
+# Keyboard layouts: US / Catalan Spanish, Win+Space toggles.
 input type:keyboard {
     xkb_layout us,es
     xkb_variant ,cat
@@ -66,6 +67,9 @@ bindsym $mod+m exec bash ~/.config/sway/logout_menu.sh
 bindsym $mod+c kill
 bindsym $mod+f fullscreen toggle
 bindsym $mod+j layout toggle split
+
+# Reload config / exit sway
+bindsym $mod+Shift+c reload
 
 # Focus with Super + arrow keys
 bindsym $mod+Left focus left
@@ -97,9 +101,10 @@ bindsym $mod+Shift+8 move container to workspace number 8
 bindsym $mod+Shift+9 move container to workspace number 9
 bindsym $mod+Shift+0 move container to workspace number 10
 
-# Mouse and workspace navigation
-bindsym --whole-window $mod+button1 move
-bindsym --whole-window $mod+button3 resize
+# Mouse: Super + left-drag moves, Super + right-drag resizes floating windows
+floating_modifier $mod normal
+
+# Super + scroll wheel switches workspaces
 bindsym --whole-window $mod+button4 workspace prev
 bindsym --whole-window $mod+button5 workspace next
 
@@ -118,7 +123,5 @@ bindsym --locked XF86AudioPause exec playerctl play-pause
 bindsym --locked XF86AudioPlay exec playerctl play-pause
 bindsym --locked XF86AudioPrev exec playerctl previous
 
-# Startup: wallpaper, QuickShell panel, OpenRGB, and Firefox.
-exec swaybg -i ~/.config/sway/wallpapers/w3.jpg -m fill
-exec quickshell -p ~/.config/quickshell/bar
+# Startup: Firefox. Sway manages its native bar from the bar block above.
 exec firefox

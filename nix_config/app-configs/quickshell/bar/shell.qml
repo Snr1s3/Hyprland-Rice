@@ -34,7 +34,9 @@ Scope {
     running: false
     stdout: StdioCollector {
       onStreamFinished: {
-        try { root.swayWorkspaces = JSON.parse(text); }
+        try {
+          root.swayWorkspaces = JSON.parse(text).sort((a, b) => Number(a.num) - Number(b.num));
+        }
         catch (error) { root.swayWorkspaces = []; }
       }
     }

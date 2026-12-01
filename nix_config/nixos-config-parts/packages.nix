@@ -18,11 +18,7 @@
     # Hyprland / Wayland / desktop
     
     grim
-    hyprcursor
     brightnessctl
-    hyprland
-    hyprlock
-    hyprpaper
     wofi
     jq
     ffmpeg
@@ -32,7 +28,6 @@
     showtime
     slurp
     swappy
-    rofi
     wl-clipboard
     btop
     swaybg
@@ -59,9 +54,7 @@
     # Browsers / communication
     discord
     firefox
-
-    # Fonts / cursors
-    bibata-cursors
+    librewolf
 
     # Authentication / system security
     polkit_gnome
@@ -78,10 +71,6 @@
     ];
   };
 
-  environment.variables = {
-    XCURSOR_THEME = "Bibata-Modern-Ice";
-    XCURSOR_SIZE = "24";
-  };
 
   environment.etc."xdg/applications/overskride.desktop".text = ''
     [Desktop Entry]
