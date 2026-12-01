@@ -15,8 +15,7 @@
     unzip
     wget
 
-    # Hyprland / Wayland / desktop
-    
+    # Sway / Wayland / desktop
     grim
     brightnessctl
     wofi
@@ -24,7 +23,6 @@
     ffmpeg
     amberol
     loupe
-    quickshell
     showtime
     slurp
     swappy

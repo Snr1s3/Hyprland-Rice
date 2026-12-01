@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
-while :; do
-    printf '<span>%s</span>\n' "$(date '+%a %d %b  %H:%M:%S')"
-    sleep 1
-done
+date '+%a %d %b  %H:%M'

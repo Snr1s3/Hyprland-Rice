@@ -1,7 +1,6 @@
 # Sway configuration based on the Mango and Hyprland setups in this repo.
 # Sway uses split layouts rather than Mango/Hyprland's dwindle layout.
 
-include ~/.config/sway/modules/bar.conf
 include ~/.config/sway/modules/monitors.conf
 
 set $mod Mod4
@@ -19,6 +18,9 @@ set $red     #f38ba8
 set $green   #a6e3a1
 
 font pango:CaskaydiaCove Nerd Font Mono 10
+
+include ~/.config/sway/modules/bar.conf
+
 
 # Layout and appearance
 gaps inner 3

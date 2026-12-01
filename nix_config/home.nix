@@ -17,7 +17,6 @@
     "fastfetch".source = ./app-configs/fastfetch;
     "wofi".source = ./app-configs/wofi;
     "kitty".source = ./app-configs/kitty;
-    "quickshell".source = ./app-configs/quickshell;
     "sway".source = ./app-configs/sway;
     "swaylock/config".source = ./app-configs/swaylock/config;
   };
