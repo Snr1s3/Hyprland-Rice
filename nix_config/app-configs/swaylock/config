@@ -1,6 +1,6 @@
 # Swaylock equivalent of the Hyprlock wallpaper and Catppuccin Mocha styling.
 # Standard swaylock cannot draw custom clocks, dates, or labels.
-image=/home/alba/.config/mango/wallpapers/w3.jpg
+image=/home/alba/.config/sway/wallpapers/w3.jpg
 scaling=fill
 color=1e1e2e
 font=CaskaydiaCove Nerd Font Mono

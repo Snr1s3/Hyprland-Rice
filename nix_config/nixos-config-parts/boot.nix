@@ -8,7 +8,7 @@
 
     style = {
       wallpapers = [
-        ../app-configs/mango/wallpapers/w3.jpg
+        ../app-configs/sway/wallpapers/w3.jpg
       ];
       wallpaperStyle = "stretched";
 
@@ -18,7 +18,6 @@
 
       graphicalTerminal = {
         font.scale = "1x1";
-        background = "00000000";
 
         # remove the soft gradient edge around the terminal
         marginGradient = 0;
