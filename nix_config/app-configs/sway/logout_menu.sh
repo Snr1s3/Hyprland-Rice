@@ -2,28 +2,20 @@
 
 set -euo pipefail
 
-choice=$(printf '%s\n' "Lock" "Logout" "Reboot" "Power Off" | wofi \
-    --dmenu \
-    --prompt "System" \
-    --width 300 \
-    --height 150 \
-    --hide-search \
-    --define line_wrap=word \
-    --cache-file /dev/null)
+if pkill -TERM -x swaynag 2>/dev/null; then
+    exit 0
+fi
 
-case "${choice}" in
-    Lock)
-        swaylock
-        ;;
-    Logout)
-        swaymsg exit
-        ;;
-    Reboot)
-        systemctl reboot
-        ;;
-    "Power Off")
-        systemctl poweroff
-        ;;
-    *)
-        ;;
-esac
+exec swaynag \
+    -t warning \
+    -m ''\
+    --background 1e1e2e \
+    --border f38ba8 \
+    --border-bottom f38ba8 \
+    --button-background 313244 \
+    --text cdd6f4 \
+    --button-text cdd6f4 \
+    -B 'Lock' 'swaylock' \
+    -B 'Logout' 'swaymsg exit' \
+    -B 'Reboot' 'systemctl reboot' \
+    -B 'Power Off' 'systemctl poweroff'

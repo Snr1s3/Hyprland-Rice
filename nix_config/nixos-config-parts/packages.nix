@@ -4,9 +4,12 @@
   environment.systemPackages = with pkgs; [
     # Development / editors
     docker
+    fd
     gh
     git
+    ripgrep
     vscode
+    neovim
 
     # Terminal / shell / utilities
     fastfetch
@@ -48,11 +51,11 @@
     pavucontrol
     playerctl
     qt6.qtmultimedia
+    vlc
 
     # Browsers / communication
     discord
     firefox
-    librewolf
 
     # Authentication / system security
     polkit_gnome

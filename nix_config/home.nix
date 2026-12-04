@@ -17,6 +17,7 @@
     "fastfetch".source = ./app-configs/fastfetch;
     "wofi".source = ./app-configs/wofi;
     "kitty".source = ./app-configs/kitty;
+    "nvim".source = ./app-configs/nvim;
     "sway".source = ./app-configs/sway;
     "swaylock/config".source = ./app-configs/swaylock/config;
   };
